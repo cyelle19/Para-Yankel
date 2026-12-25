@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5a2029">
+<title>Para mi Yankel — de Cyellé</title>
+<style>
+:root{
+ --wine:#65232d;--wine2:#8b3945;--rose:#bd7778;--dust:#cda3a0;
+ --paper:#f4e6cb;--paper2:#ead8b9;--ink:#4d382f;--muted:#87695a;
+ --shadow:rgba(49,27,21,.25)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;
+ background-color:#8a6a52;
+ background-image:
+  linear-gradient(90deg,rgba(55,31,24,.25),transparent 18%,transparent 82%,rgba(55,31,24,.2)),
+  radial-gradient(ellipse at 15% 12%,#d7b995 0,transparent 36%),
+  radial-gradient(ellipse at 90% 80%,#6e5141 0,transparent 38%),
+  repeating-linear-gradient(0deg,rgba(75,48,32,.035) 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,#b89a78,#e0c9a4 45%,#9b7a5d);
+ background-attachment:fixed;overflow-x:hidden
+}
+button{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 17px;position:relative;isolation:isolate;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid #f5dfb6a8;pointer-events:none;z-index:-1}
+.hero:after{inset:27px;border:1px solid #5a2a2c66}
+.hero-card{
+ width:min(650px,100%);position:relative;padding:clamp(35px,7vw,65px) 25px;
+ background:linear-gradient(135deg,#f8eddaee,#e8d3b2ed);
+ border:1px solid #fff1d0;border-radius:3px;
+ box-shadow:0 22px 65px var(--shadow),inset 0 0 45px #b18a6040
+}
+.hero-card:before{content:"❧";display:block;color:var(--wine2);font-size:32px;margin-bottom:14px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8b5c4e}
+h1{font-size:clamp(48px,11vw,86px);line-height:.98;color:var(--wine);font-weight:normal;margin:22px 0;text-shadow:1px 2px #fff4d8}
+.hero p{font-size:17px;line-height:1.8}
+.script{font-style:italic;color:#8b3945;font-size:21px!important}
+.primary,.secondary{border:1px solid #e4c79d;border-radius:2px;padding:14px 24px;background:var(--wine);color:#fff0d9;cursor:pointer;letter-spacing:.05em;box-shadow:0 7px 18px #36191b45;transition:.25s}
+.primary:hover,.secondary:hover{transform:translateY(-2px);background:#7c303b}
+main{max-width:900px;margin:auto;padding:35px 17px 80px;position:relative}
+.section{
+ position:relative;margin:30px 0;padding:clamp(26px,5vw,48px);
+ background:
+  repeating-linear-gradient(0deg,rgba(95,61,38,.025) 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#f6ecd9f5,#ead8baf5);
+ border:1px solid #f7e8ca;box-shadow:0 14px 38px #2c17152e,inset 0 0 35px #b58b5a25
+}
+.section:before{content:"";position:absolute;inset:8px;border:1px solid #a77d5a55;pointer-events:none}
+h2{text-align:center;color:var(--wine);font-size:clamp(28px,6vw,42px);font-weight:normal;margin:0 0 13px}
+h2:after{content:"✧  ❦  ✧";display:block;font-size:17px;letter-spacing:.3em;color:#a15c5b;margin-top:13px}
+.intro{text-align:center;line-height:1.8;color:var(--muted);max-width:620px;margin:0 auto}
+.envelope-wrap{text-align:center;padding:22px 0}
+.envelope{font-size:70px;filter:sepia(.35) drop-shadow(0 8px 8px #5b342b30)}
+.letter{
+ display:none;margin:20px auto 0;max-width:720px;position:relative;
+ background:
+  repeating-linear-gradient(0deg,rgba(112,77,49,.035) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#fff6e4,#f0dfc1);
+ border:1px solid #c9aa7e;padding:clamp(23px,5vw,48px);
+ box-shadow:0 12px 28px #4b2b2229
+}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #c9aa7e70;pointer-events:none}
+.letter.open{display:block;animation:appear .9s ease both}
+.letter h3{text-align:center;color:var(--wine);font-size:30px;font-weight:normal;margin:0 0 28px}
+.letter p{font-size:17px;line-height:1.95;margin:0 0 17px;position:relative}
+.signature{text-align:right!important;color:var(--wine);font-style:italic}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+.photo{min-height:200px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:linear-gradient(145deg,#d5b18b,#8d5550);border:7px solid #f5e8d0;outline:1px solid #b28c65;box-shadow:0 8px 18px #4b2b2229;overflow:hidden;color:#fff5df}
+.photo:nth-child(2n){transform:rotate(1.1deg)}.photo:nth-child(2n+1){transform:rotate(-1deg)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{position:relative;text-shadow:0 2px 8px #30191b;font-style:italic}
+.music{text-align:center}
+.music p{line-height:1.7}
+audio{width:100%;max-width:420px;margin-top:12px;accent-color:var(--wine)}
+.surprise{text-align:center}
+.secret{display:none;margin:22px auto 0;padding:28px;max-width:640px;background:#f7ead3;border:1px solid #c7a77b;color:var(--wine);font-size:20px;line-height:1.85;box-shadow:inset 0 0 25px #b18a6030}
+.secret.show{display:block;animation:appear .9s ease both}
+footer{text-align:center;padding:15px 20px 45px;color:#f8e8d0;text-shadow:0 1px 5px #3d2920;font-style:italic;line-height:1.8}
+.floating{position:fixed;bottom:-40px;z-index:5;pointer-events:none;animation:floatUp linear forwards;opacity:.85;color:#8b2635;text-shadow:0 1px 4px #f5d9bd}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(45deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.hero-card{padding:42px 19px}.section{padding:28px 18px}.gallery{gap:10px}.photo{min-height:150px;border-width:5px}.letter p{font-size:16px;line-height:1.85}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="hero-card">
+  <div class="eyebrow">Una carta de Navidad · escrita con amor</div>
+  <h1>Para mi<br>Yankel</h1>
+  <p class="script">De tu Cyellé, con todo mi corazón.</p>
+  <p>Hay sentimientos que merecen quedarse<br>entre las páginas de una historia eterna.</p>
+  <button class="primary" onclick="document.getElementById('regalo').scrollIntoView({behavior:'smooth'})">Abrir este pequeño regalo ♡</button>
+ </div>
+</section>
+<main id="regalo">
+ <section class="section">
+  <h2>Una carta para ti</h2>
+  <p class="intro">He guardado aquí unas palabras que nacen de la parte más bonita de mi corazón.</p>
+  <div class="envelope-wrap">
+   <div class="envelope">✉️</div>
+   <button class="primary" id="openLetter" onclick="toggleLetter()">Desatar el lazo de mi carta</button>
+   <article class="letter" id="letter">
+    <h3>Para mi Yankel, mi amor.</h3>
+    <p>Mi vida...</p>
+    <p>Esta Navidad quisiera poder detener el tiempo por un instante, solamente para contemplarte y agradecerle a la vida por haberme permitido coincidir contigo. Porque entre tantas personas, tantos caminos y tantas posibilidades, tuve la fortuna de encontrarte a ti. Y todavía me parece increíble que alguien pueda convertirse en un lugar tan bonito dentro del corazón de otra persona.</p>
+    <p>A veces pienso en todas las versiones de mí que existieron antes de conocerte, en las veces que mi corazón tuvo que aprender a recomponerse, en todo aquello que alguna vez me hizo dudar de lo bonito que podía ser querer y dejarse querer. Y entonces te miro, Yankel, y entiendo que todavía quedaban tantas cosas hermosas por experimentar. Que mi corazón no había terminado de escribir su historia y que, quizás, todavía le faltaba conocer al hombre con quien quisiera compartirla.</p>
+    <p>No sé si alguna vez voy a encontrar palabras suficientes para explicarte lo que significas para mí. Porque no eres solamente el hombre del que estoy enamorada; eres aquel con quien mi imaginación se permite soñar un futuro. Eres a quien quiero contarle mis pequeñas victorias, a quien quiero buscar cuando tenga un día difícil, con quien quiero reír hasta que nos duela el estómago y a quien quiero encontrar a mi lado cuando los años comiencen a acumularse.</p>
+    <p>Quiero tantas cosas contigo, mi amor.</p>
+    <p>Quiero conocer todas tus versiones, acompañarte en tus sueños, celebrar tus triunfos y sostener tu mano cuando las cosas no salgan como esperabas. Quiero descubrir los lugares que todavía no conocemos, construir recuerdos que algún día nos hagan sonreír con nostalgia y vivir esas pequeñas escenas cotidianas que quizás para el resto del mundo no signifiquen demasiado, pero que para mí serían una vida entera de felicidad.</p>
+    <p>Quiero una vida contigo. No solamente los días extraordinarios, las fechas especiales o los momentos en los que todo parece perfecto. También quiero los días comunes, las mañanas con sueño, las conversaciones interminables, las pequeñas diferencias y hasta esas tardes en las que no necesitemos hacer absolutamente nada para sentirnos felices. Porque si hay algo que tengo claro, es que no necesito que todos los días sean extraordinarios si puedo compartirlos contigo.</p>
+    <p>Y si algún día la vida nos concede la dicha de llamarnos esposos, quiero recordar esta Navidad como la primera de toda nuestra historia. Porque sí, Yankel, cuando pienso en mi futuro, inevitablemente apareces tú. Apareces en mis planes, en mis deseos más sinceros y en esos sueños que a veces me da vergüenza confesar por lo mucho que los anhelo.</p>
+    <p>Quiero ser tu compañera, tu refugio y tu hogar, así como tú te has convertido en alguien tan especial para mi corazón. Quiero amarte con paciencia, con ternura, con admiración y con esa clase de cariño que no se limita a las palabras, sino que se demuestra en cada pequeño gesto.</p>
+    <p>Esta Navidad no quiero pedir demasiado. Si pudiera escoger un deseo, pediría tiempo. Muchísimo tiempo contigo. Tiempo para seguir enamorándome de ti, para verte crecer, para celebrar tus cumpleaños, para abrazarte en cada Navidad y para que algún día podamos mirar hacia atrás y sentirnos orgullosos de todo lo que construimos juntos.</p>
+    <p>Gracias por existir en mi vida, mi niño precioso. Gracias por ser tú, con todas tus particularidades, tus ocurrencias, tus virtudes y hasta esas pequeñas cosas que te hacen ser el hombre del que me enamoré. Espero que nunca olvides lo profundamente amado que eres y lo feliz que me hace poder llamarte mío.</p>
+    <p>Y si alguna vez llegas a preguntarte qué lugar ocupas en mi corazón, quisiera que recordaras esto: no eres una visita pasajera en mis pensamientos ni un capítulo bonito que temo terminar. Eres el hombre con quien quiero escribir todos los capítulos que todavía me quedan por vivir.</p>
+    <p>Feliz Navidad, mi Yankel.</p>
+    <p>Que la vida nos permita celebrar muchas más, que nuestros sueños encuentren siempre un camino y que, cuando llegue el momento de cumplir aquella promesa de compartir una vida, podamos mirarnos y reconocer en los ojos del otro al mismo amor que hoy nos hace tan felices.</p>
+    <p>Te amo, mi futuro esposo. Hoy, mañana y en todos los futuros que mi corazón se atreva a imaginar.</p>
+    <p class="signature">Tu Cyellé.<br>Je t'aime, mon amour. ♡</p>
+   </article>
+  </div>
+ </section>
+ <section class="section">
+  <h2>Fragmentos de nuestra historia</h2>
+  <p class="intro">Un pequeño álbum para guardar los instantes que algún día recordaremos con una sonrisa.</p>
+  <div class="gallery">
+   <div class="photo"><span>♡<br>Aquí va nuestra primera foto</span></div>
+   <div class="photo"><span>♡<br>Un recuerdo que adoro</span></div>
+   <div class="photo"><span>♡<br>Mi persona favorita</span></div>
+   <div class="photo"><span>♡<br>Y todos los que nos faltan</span></div>
+  </div>
+ </section>
+ <section class="section music">
+  <h2>La melodía de nosotros</h2>
+  <p class="intro">Hay canciones que parecen guardar un pedacito de lo que sentimos.</p>
+  <p>Presiona reproducir para acompañar esta carta.</p>
+  <audio controls loop preload="none"><source src="musica.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio>
+  <p><small>La música comienza cuando presiones reproducir.</small></p>
+ </section>
+ <section class="section surprise">
+  <h2>Una última página...</h2>
+  <p class="intro">Antes de terminar, todavía quiero dejarte una pequeña promesa.</p>
+  <button class="primary" onclick="revealSurprise()">Leer mi secreto ♡</button>
+  <div class="secret" id="secret">
+   Si pudiera elegir una y otra vez, en cada vida y en cada versión de nuestra historia, volvería a buscarte.<br><br>
+   No sé exactamente cómo será nuestro mañana, pero sí sé con quién quiero descubrirlo.<br><br>
+   <strong>Quiero que seas tú, Yankel. En esta Navidad, en las que vienen y en todos los días que la vida nos regale.</strong><br><br>
+   Con amor, tu futura esposa. 💍
+  </div>
+ </section>
+</main>
+<footer>Escrito con amor, guardado entre estas páginas.<br>De Cyellé para Yankel · Navidad ♡</footer>
+<script>
+function toggleLetter(){
+ const letter=document.getElementById('letter'),button=document.getElementById('openLetter');
+ letter.classList.toggle('open');
+ button.textContent=letter.classList.contains('open')?'Volver a guardar mi carta':'Desatar el lazo de mi carta';
+ if(letter.classList.contains('open'))setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+function revealSurprise(){
+ const secret=document.getElementById('secret');secret.classList.toggle('show');
+ if(secret.classList.contains('show'))setTimeout(()=>secret.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+function makePetal(){
+ const el=document.createElement('span');el.className='floating';
+ el.textContent=['✿','❀','♥','♡'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';el.style.fontSize=(13+Math.random()*18)+'px';
+ el.style.animationDuration=(9+Math.random()*8)+'s';document.body.appendChild(el);
+ setTimeout(()=>el.remove(),18000);
+}
+setInterval(makePetal,1100);
+</script>
+</body>
+</html>
